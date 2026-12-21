@@ -41,9 +41,9 @@ code { font: 0.92em "Cascadia Mono", Consolas, monospace; color: var(--fg); }
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   backdrop-filter: blur(20px) saturate(1.4);
   box-shadow: inset 0 0 0 1px var(--line), 0 12px 40px rgba(0, 0, 0, 0.35);
-  transition: top 0.32s cubic-bezier(.2, .8, .2, 1), width 0.32s cubic-bezier(.2, .8, .2, 1),
-    border-radius 0.32s cubic-bezier(.2, .8, .2, 1), transform 0.32s cubic-bezier(.2, .8, .2, 1),
-    box-shadow 0.32s, background-color 0.32s;
+  transition: top 0.64s cubic-bezier(.2, .8, .2, 1), width 0.64s cubic-bezier(.2, .8, .2, 1),
+    border-radius 0.64s cubic-bezier(.2, .8, .2, 1), transform 0.4s cubic-bezier(.2, .8, .2, 1),
+    box-shadow 0.64s, background-color 0.64s;
 }
 .bar.flat {
   top: 0; width: 100%; border-radius: 0;
@@ -54,7 +54,7 @@ code { font: 0.92em "Cascadia Mono", Consolas, monospace; color: var(--fg); }
 .bar-in {
   width: 100%; height: var(--bar-h); display: flex; align-items: center; gap: 24px;
   padding-inline: 18px 10px;
-  transition: padding 0.32s cubic-bezier(.2, .8, .2, 1);
+  transition: padding 0.64s cubic-bezier(.2, .8, .2, 1);
 }
 .bar.flat .bar-in { padding-inline: max(24px, (100% - 1120px) / 2); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
@@ -96,15 +96,41 @@ h1 {
   margin-top: 56px; font-weight: 500; font-size: clamp(40px, 6.4vw, 72px);
   line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch;
 }
+.lux {
+  font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -0.01em;
+  padding-right: 0.04em;
+}
+
+/* Intro: the hero is pinned while the orange rises from the bottom edge, pushes the headline
+   out and fills the screen, then the library slides in on it; after that the page scrolls on.
+   Without the script (or with reduced motion) it is a plain hero above an orange band. */
+.fill { background: var(--band); padding: 56px 0 80px; }
+.fill .shot-hero { width: min(1120px, 100% - 48px); margin-inline: auto; }
+.anim .intro { height: 270vh; position: relative; }
+.anim .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.anim .hero {
+  position: absolute; inset: 0 0 var(--peek) 0; padding: var(--bar-h) 0 0; width: 100%;
+  align-content: center; will-change: transform, opacity;
+}
+.anim .hero h1 { margin-top: clamp(24px, 5.5vh, 56px); }
+.anim .lede { margin-top: clamp(14px, 2.4vh, 22px); }
+.anim .cta { margin-top: clamp(20px, 3.6vh, 34px); }
+.anim .fill {
+  position: absolute; inset: 0; padding: 0; display: grid; place-items: center;
+  border-radius: 28px 28px 0 0; will-change: transform;
+}
+.anim .fill .shot-hero {
+  width: min(1120px, 100% - 48px, (100vh - var(--bar-h) - 96px) * 1.6);
+  margin-top: calc(var(--bar-h) + 8px); will-change: transform, opacity;
+}
+:root { --peek: clamp(44px, 9vh, 96px); }
 .lede { margin-top: 22px; max-width: 34ch; color: var(--muted); font-size: 18px; line-height: 1.5; letter-spacing: -0.01em; }
 .cta { margin-top: 34px; display: grid; justify-items: center; gap: 14px; }
 .fine { font-size: 13px; color: var(--dim); }
 .fine a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.3); }
 
-/* Coloured band behind the hero screenshot */
-.band { background: var(--band); padding: 56px 0 0; position: relative; }
 .shot { border-radius: 14px; overflow: hidden; background: #0e0e0f; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 30px 80px rgba(0, 0, 0, 0.45); }
-.shot-hero { transform: translateY(0); margin-bottom: -96px; }
 .band-tag {
   display: table; margin: 0 auto 96px;
   background: var(--band); color: #fff; font-size: 14px; font-weight: 500; padding: 9px 18px; border-radius: 999px; white-space: nowrap;
@@ -112,7 +138,7 @@ h1 {
 
 /* Sections */
 .block { padding: 150px 0 0; }
-#numbers { padding-top: 136px; }
+#numbers { padding-top: 120px; }
 h2 { font-weight: 500; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.04; letter-spacing: -0.025em; }
 .h-sm { font-size: clamp(26px, 3vw, 32px); }
 .sub { margin-top: 18px; color: var(--muted); max-width: 52ch; font-size: 17px; }
@@ -207,8 +233,7 @@ h3 { font-weight: 500; font-size: 16px; letter-spacing: -0.02em; }
   .hero { padding-top: calc(var(--bar-h) + 48px); }
   h1 { margin-top: 40px; font-size: 33px; max-width: none; }
   .lede { font-size: 16px; }
-  .band { padding-top: 32px; }
-  .shot-hero { margin-bottom: -48px; }
+  .fill .shot-hero { width: calc(100% - 32px); }
   .band-tag { margin-bottom: 64px; }
   #numbers { padding-top: 84px; }
   .foot p { margin-left: 0; width: 100%; }

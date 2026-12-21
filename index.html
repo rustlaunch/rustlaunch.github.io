@@ -11,7 +11,10 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Geist-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-serif:400i&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
 </head>
 <body>
 
@@ -51,9 +54,11 @@
 
 <main id="top">
 
-<section class="hero wrap">
+<section class="intro" id="intro">
+<div class="stage">
+<div class="hero wrap" id="hero">
   <svg class="hero-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f4f4f4"/><path d="M12.6 9.6v12.8L22.4 16z" fill="#0b0b0b"/></svg>
-  <h1>Every game you own.<br><span class="dim">One fast launcher.</span></h1>
+  <h1>Every game you own.<br><span class="dim">One <em class="lux">fast</em> launcher.</span></h1>
   <p class="lede">Steam, Epic, GOG, Xbox and the rest in one library, with your play time and your friends. Free, open source, and no account needed.</p>
   <div class="cta" id="hero-cta">
     <a class="btn btn-lg" href="https://github.com/rustlaunch/rustlaunch/releases/latest/download/RustLaunch-Setup.exe">
@@ -62,14 +67,13 @@
     </a>
     <p class="fine">Version 1.0.0 · 5.3 MB · Windows 10 and 11</p>
   </div>
-</section>
-
-<section class="band" aria-label="The library">
-  <div class="wrap">
-    <figure class="shot shot-hero reveal">
-      <img src="img/02-games.jpg" width="1440" height="900" alt="The RustLaunch library: one grid of covers from every store">
-    </figure>
-  </div>
+</div>
+<div class="fill" id="fill" aria-label="The library">
+  <figure class="shot shot-hero" id="shot">
+    <img src="img/02-games.jpg" width="1440" height="900" alt="The RustLaunch library: one grid of covers from every store">
+  </figure>
+</div>
+</div>
 </section>
 
 <section class="wrap block" id="numbers">
