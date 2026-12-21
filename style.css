@@ -205,18 +205,22 @@ h3 { font-weight: 500; font-size: 16px; letter-spacing: -0.02em; }
 .foot nav a:hover { color: var(--fg); }
 .foot p { margin-left: auto; }
 
-/* Screenshots open bigger on click, growing out of where they sit; X, Esc or a click
-   outside puts them back. */
-.shot img { cursor: zoom-in; }
+/* Flashcards: screenshots and boxes flip over as they grow from where they sit to the middle
+   of the screen; X, Esc or a click outside flips them back. */
+.shot img, .flippable { cursor: zoom-in; }
 .lb { position: fixed; inset: 0; z-index: 60; }
 .lb[hidden] { display: none; }
 .lb-scrim { position: absolute; inset: 0; background: rgba(6, 6, 7, 0.86); opacity: 0; transition: opacity 0.35s; cursor: zoom-out; }
 .lb.open .lb-scrim { opacity: 1; }
-.lb-img {
-  position: fixed; border-radius: 14px; transform-origin: 0 0; will-change: transform;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 120px rgba(0, 0, 0, 0.6);
-  transition: transform 0.5s cubic-bezier(.2, .85, .25, 1), border-radius 0.5s;
-}
+.lb-card { position: fixed; transform-style: preserve-3d; transform-origin: 50% 50%; will-change: transform; cursor: zoom-out; }
+.lb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 22px; }
+.lb-back { transform: rotateY(180deg); }
+.lb-face > * { width: 100%; height: 100%; margin: 0; }
+.lb-face img { object-fit: cover; }
+.lb-card.is-img .lb-face { border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 120px rgba(0, 0, 0, 0.6); }
+.lb-face.plain { background: var(--card); border: 1px solid var(--line); padding: var(--pad); }
+.lb-face.plain > * { width: auto; height: auto; }
+.lb-card:not(.is-img) .lb-face { box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
 .lb-x {
   position: fixed; top: 20px; right: 20px; width: 44px; height: 44px; border: 0; border-radius: 999px;
   display: grid; place-items: center; cursor: pointer; color: #0b0b0b; background: var(--white);
@@ -227,6 +231,21 @@ h3 { font-weight: 500; font-size: 16px; letter-spacing: -0.02em; }
 .lb-x:focus { outline: none; }
 .lb-x:focus-visible { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.28); }
 .lb.open .lb-x { opacity: 1; transform: none; transition-delay: 0.12s; }
+
+/* Floating and leaning. The bob is the translate property and the lean is rotate plus a small
+   transform, so they add up without touching each other or the slide-in. */
+.stats, .cards, .cols, #safe, .step, .fill { perspective: 1400px; }
+.tilt {
+  transition: rotate 0.7s cubic-bezier(.2, .8, .2, 1), transform 0.7s cubic-bezier(.2, .8, .2, 1),
+    background-color 0.2s, border-color 0.2s;
+}
+#shot.tilt { transition: rotate 0.7s cubic-bezier(.2, .8, .2, 1); }
+.floaty { animation: bob 7s ease-in-out var(--fd, 0s) infinite; animation-play-state: paused; }
+.floaty.live { animation-play-state: running; }
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
 
 /* Slide in from the left as things come into view; items in one row follow each other. */
 .reveal {
@@ -271,5 +290,6 @@ h3 { font-weight: 500; font-size: 16px; letter-spacing: -0.02em; }
   html { scroll-behavior: auto; }
   .reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
   .bar { transition: none; }
-  .lb-img, .lb-scrim, .lb-x { transition: none !important; }
+  .lb-scrim, .lb-x { transition: none !important; }
+  .floaty { animation: none; }
 }
