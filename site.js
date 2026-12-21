@@ -1,7 +1,8 @@
-// Toolbar: a floating pill; after 0.3 s of scrolling down it goes flat and edge to edge, after
-// 0.3 s more it hides; any scroll up brings the pill back. The pinned intro is drawn from the
-// scroll position. Screenshots and boxes open like flashcards. Boxes and screenshots float and
-// lean toward the mouse. The section on screen is marked in the toolbar.
+// Toolbar: a floating pill; going down it turns flat halfway to the features section and is
+// gone by the time that section reaches the top; any scroll up brings the pill back. The
+// pinned intro is drawn from the scroll position. Screenshots and boxes open like flashcards.
+// Boxes and screenshots float and lean toward the mouse. The section on screen is marked in
+// the toolbar.
 (() => {
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -55,24 +56,27 @@
   measure();
   drawIntro();
 
-  // Toolbar, by time spent scrolling down. Gaps between wheel turns count at most 100 ms, so
-  // only actual scrolling adds up.
-  const PILL_MS = 300, FLAT_MS = 600;
-  let last = window.scrollY, downMs = 0, lastAt = performance.now(), ticking = false;
+  // Toolbar, by where you are going down: gone by the time the features section reaches the
+  // top, flat from halfway there. Measured on load and resize, never while scrolling.
+  const features = document.getElementById("features");
+  let hideAt = 1;
+  const measureBar = () => {
+    hideAt = Math.max(1, features.getBoundingClientRect().top + window.scrollY - 120);
+  };
+  measureBar();
+  window.addEventListener("resize", measureBar);
+  window.addEventListener("load", measureBar);
+  let last = window.scrollY, ticking = false;
   const onScroll = () => {
     const y = Math.max(0, window.scrollY);
-    const now = performance.now();
     const open = bar.classList.contains("open");
     if (y < 12 || y < last - 3) {
-      downMs = 0;
       bar.classList.remove("flat", "away");
     } else if (!open && y > last) {
-      downMs += Math.min(now - lastAt, 100);
-      bar.classList.toggle("flat", downMs >= PILL_MS);
-      bar.classList.toggle("away", downMs >= FLAT_MS);
+      bar.classList.toggle("flat", y >= hideAt / 2);
+      bar.classList.toggle("away", y >= hideAt);
     }
     last = y;
-    lastAt = now;
     drawIntro();
     if (pinned) setDownload(introP > 0.3);
     ticking = false;
