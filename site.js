@@ -1,6 +1,7 @@
-// Toolbar: frosted after the top of the page, hidden while scrolling down, back when scrolling
-// up; the Download button lights up once the big one in the hero is out of sight; the link for
-// the section on screen is marked.
+// Toolbar: a floating pill at the top; flat and edge to edge after a little scrolling down;
+// hidden when you keep scrolling down; back as a pill as soon as you scroll up. The Download
+// button lights up once the big one in the hero is out of sight; the link for the section on
+// screen is marked.
 (() => {
   const bar = document.getElementById("bar");
   const menu = document.getElementById("menu");
@@ -8,13 +9,17 @@
   let last = window.scrollY;
   let ticking = false;
 
+  const HIDE_AFTER = 320;
   const onScroll = () => {
-    const y = window.scrollY;
-    bar.classList.toggle("solid", y > 8);
+    const y = Math.max(0, window.scrollY);
     const open = bar.classList.contains("open");
-    if (!open) {
-      if (y > last + 4 && y > 240) bar.classList.add("away");
-      else if (y < last - 4 || y < 240) bar.classList.remove("away");
+    if (y < 12) {
+      bar.classList.remove("flat", "away");
+    } else if (!open && y > last + 3) {
+      bar.classList.add("flat");
+      bar.classList.toggle("away", y > HIDE_AFTER);
+    } else if (y < last - 3) {
+      bar.classList.remove("flat", "away");
     }
     last = y;
     ticking = false;
@@ -30,7 +35,7 @@
   menu.addEventListener("click", () => {
     const open = bar.classList.toggle("open");
     menu.setAttribute("aria-expanded", String(open));
-    if (open) bar.classList.add("solid");
+    if (open) bar.classList.remove("away");
   });
   document.querySelectorAll(".sheet a").forEach(a => a.addEventListener("click", () => {
     bar.classList.remove("open");
