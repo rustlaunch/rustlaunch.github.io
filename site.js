@@ -1,5 +1,5 @@
-// Toolbar: a floating pill; after 1.5 s of scrolling down it goes flat and edge to edge, after
-// 1.5 s more it hides; any scroll up brings the pill back. The pinned intro is drawn from the
+// Toolbar: a floating pill; after 1 s of scrolling down it goes flat and edge to edge, after
+// 1 s more it hides; any scroll up brings the pill back. The pinned intro is drawn from the
 // scroll position. Screenshots and boxes open like flashcards. Boxes and screenshots float and
 // lean toward the mouse. The section on screen is marked in the toolbar.
 (() => {
@@ -57,7 +57,7 @@
 
   // Toolbar, by time spent scrolling down. Gaps between wheel turns count at most 100 ms, so
   // only actual scrolling adds up.
-  const PILL_MS = 1500, FLAT_MS = 3000;
+  const PILL_MS = 1000, FLAT_MS = 2000;
   let last = window.scrollY, downMs = 0, lastAt = performance.now(), ticking = false;
   const onScroll = () => {
     const y = Math.max(0, window.scrollY);
